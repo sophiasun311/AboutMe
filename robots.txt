@@ -1,0 +1,25 @@
+# Block search engine crawlers (private portfolio — share URL directly with people).
+User-agent: *
+Disallow: /
+
+# Common AI / training crawlers (honor varies; noindex headers also apply)
+User-agent: GPTBot
+Disallow: /
+
+User-agent: ChatGPT-User
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: CCBot
+Disallow: /

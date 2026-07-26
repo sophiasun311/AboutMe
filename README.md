@@ -33,4 +33,15 @@ Then open `http://localhost:8080`.
 | `css/styles.css` | Layout and theme |
 | `photo.png` | Headshot (from résumé) |
 | `Sophia-Young-Resume-2026.pdf` | Downloadable résumé |
-| `vercel.json` | Vercel static config |
+| `robots.txt` | Asks crawlers not to index the site |
+| `vercel.json` | Security headers, caching, Vercel config |
+
+## Privacy & crawlers
+
+This site is meant to be **shared by link**, not discovered in search.
+
+- `robots.txt` disallows all crawlers (plus common AI bots).
+- Every page sends `noindex` via `<meta name="robots">` and the `X-Robots-Tag` header in `vercel.json`.
+- Security headers (e.g. `X-Frame-Options`, `nosniff`) reduce some abuse; they do **not** block determined bots.
+
+If the URL was ever public to Google, use [Search Console](https://search.google.com/search-console) to request removal. For stronger bot filtering without a login wall, consider putting the domain behind [Cloudflare](https://www.cloudflare.com/) (free tier) or Vercel Firewall on a paid plan.

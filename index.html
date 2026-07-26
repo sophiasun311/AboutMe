@@ -3,6 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
     <meta
       name="description"
       content="Sophia Sun Young — Software Engineer in the SF Bay Area. React, TypeScript, accessible product engineering at Workday."
@@ -301,53 +302,16 @@
             </article>
           </section>
 
-          <section id="resume" class="resume-protected" aria-labelledby="resume-heading">
+          <section id="resume" aria-labelledby="resume-heading">
             <div class="section-band">
               <h2 id="resume-heading">Resume</h2>
             </div>
-            <div class="resume-protected-content">
-              <p class="summary">
-                Download a PDF copy of my résumé for recruiting and referrals.
-              </p>
-              <a class="resume-cta" href="/Sophia-Young-Resume-2026.pdf" download id="resume-download">
-                Download PDF
-              </a>
-            </div>
-
-            <div class="resume-gate" id="resume-gate" hidden>
-              <div
-                class="resume-gate-dialog"
-                role="dialog"
-                aria-modal="true"
-                aria-labelledby="resume-gate-title"
-                aria-describedby="resume-gate-desc"
-              >
-                <h3 class="resume-gate-title" id="resume-gate-title">Quick password check</h3>
-                <p class="resume-gate-desc" id="resume-gate-desc">
-                  Enter the password to download the résumé and cut down on automated requests.
-                </p>
-                <form class="resume-gate-form" id="resume-gate-form">
-                  <label class="resume-gate-label" for="resume-gate-password">Password</label>
-                  <input
-                    class="resume-gate-input"
-                    type="password"
-                    id="resume-gate-password"
-                    name="password"
-                    autocomplete="current-password"
-                    required
-                  />
-                  <p class="resume-gate-error" id="resume-gate-error" hidden>
-                    That password didn’t match. Please try again.
-                  </p>
-                  <div class="resume-gate-actions">
-                    <button type="button" class="resume-gate-cancel" id="resume-gate-cancel">
-                      Cancel
-                    </button>
-                    <button type="submit" class="resume-gate-submit">Continue</button>
-                  </div>
-                </form>
-              </div>
-            </div>
+            <p class="summary">
+              Download a PDF copy of my résumé for recruiting and referrals.
+            </p>
+            <a class="resume-cta" href="/Sophia-Young-Resume-2026.pdf" download>
+              Download PDF
+            </a>
           </section>
         </main>
 
@@ -359,78 +323,6 @@
 
     <script>
       document.getElementById("year").textContent = new Date().getFullYear();
-
-      (function () {
-        var RESUME_PASS = "1234";
-        var STORAGE_KEY = "resumeAccess";
-        var section = document.getElementById("resume");
-        var gate = document.getElementById("resume-gate");
-        var form = document.getElementById("resume-gate-form");
-        var input = document.getElementById("resume-gate-password");
-        var errorEl = document.getElementById("resume-gate-error");
-        var cancelBtn = document.getElementById("resume-gate-cancel");
-        var downloadBtn = document.getElementById("resume-download");
-        var pdfUrl = downloadBtn.getAttribute("href");
-
-        function isUnlocked() {
-          return sessionStorage.getItem(STORAGE_KEY) === "1";
-        }
-
-        function setUnlocked() {
-          sessionStorage.setItem(STORAGE_KEY, "1");
-        }
-
-        function openGate() {
-          section.classList.add("resume-gate-open");
-          gate.hidden = false;
-          errorEl.hidden = true;
-          input.value = "";
-          input.focus();
-        }
-
-        function closeGate() {
-          section.classList.remove("resume-gate-open");
-          gate.hidden = true;
-          errorEl.hidden = true;
-        }
-
-        function triggerDownload() {
-          var link = document.createElement("a");
-          link.href = pdfUrl;
-          link.download = "";
-          link.rel = "noopener";
-          document.body.appendChild(link);
-          link.click();
-          link.remove();
-        }
-
-        downloadBtn.addEventListener("click", function (event) {
-          if (isUnlocked()) {
-            return;
-          }
-          event.preventDefault();
-          openGate();
-        });
-
-        form.addEventListener("submit", function (event) {
-          event.preventDefault();
-          if (input.value === RESUME_PASS) {
-            setUnlocked();
-            closeGate();
-            triggerDownload();
-            return;
-          }
-          errorEl.hidden = false;
-        });
-
-        cancelBtn.addEventListener("click", closeGate);
-
-        document.addEventListener("keydown", function (event) {
-          if (event.key === "Escape" && section.classList.contains("resume-gate-open")) {
-            closeGate();
-          }
-        });
-      })();
     </script>
   </body>
 </html>
