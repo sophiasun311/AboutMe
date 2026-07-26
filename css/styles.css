@@ -290,9 +290,25 @@ a:hover {
   margin-bottom: 0;
 }
 
+.work-showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 1rem 1.25rem;
+  margin: 1.25rem 0 0;
+}
+
 .work-showcase {
   margin: 1.25rem 0 0;
   max-width: 320px;
+}
+
+.work-showcase-grid .work-showcase {
+  margin: 0;
+  max-width: none;
+}
+
+.work-showcase--static .work-showcase-thumb {
+  box-shadow: var(--shadow);
 }
 
 .work-showcase-link {
@@ -335,6 +351,27 @@ a:hover {
 
 .work-showcase-link:hover .work-showcase-play {
   background: rgba(68, 68, 64, 0.5);
+}
+
+.work-showcase-thumb--portrait {
+  object-position: center 35%;
+}
+
+.work-showcase-view {
+  position: absolute;
+  inset: auto 0.65rem 0.65rem auto;
+  padding: 0.35rem 0.65rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: rgba(68, 68, 64, 0.75);
+  color: var(--paper);
+  transition: background 0.2s ease;
+}
+
+.work-showcase-link:hover .work-showcase-view {
+  background: rgba(68, 68, 64, 0.9);
 }
 
 .work-showcase-caption {
@@ -426,6 +463,38 @@ a:hover {
   color: var(--ink);
 }
 
+.work-feature-figure {
+  margin: 0;
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
+  box-shadow: var(--shadow);
+  background: var(--ink-strong);
+}
+
+.work-feature-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  vertical-align: middle;
+}
+
+.work-feature-details {
+  max-width: 42rem;
+  margin: 1.75rem auto 0;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--ink);
+}
+
+.work-feature-details p {
+  margin: 0 0 1rem;
+}
+
+.work-feature-details p:last-child {
+  margin-bottom: 0;
+}
+
 .resume-cta {
   display: inline-flex;
   align-items: center;
@@ -445,6 +514,126 @@ a:hover {
 .resume-cta:hover {
   background: var(--ink-strong);
   color: var(--paper);
+}
+
+.resume-protected {
+  position: relative;
+}
+
+.resume-protected-content {
+  transition: filter 0.25s ease;
+}
+
+.resume-protected.resume-gate-open .resume-protected-content {
+  filter: blur(8px);
+  pointer-events: none;
+  user-select: none;
+}
+
+.resume-gate {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+}
+
+.resume-gate-dialog {
+  width: min(100%, 22rem);
+  padding: 1.35rem 1.35rem 1.15rem;
+  background: var(--paper);
+  box-shadow: 0 20px 56px rgba(68, 68, 64, 0.22);
+  border: 1px solid var(--sidebar);
+}
+
+.resume-gate-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem;
+  color: var(--ink-strong);
+}
+
+.resume-gate-desc {
+  margin: 0 0 1rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.resume-gate-form {
+  margin: 0;
+}
+
+.resume-gate-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 0.35rem;
+  color: var(--ink);
+}
+
+.resume-gate-input {
+  width: 100%;
+  padding: 0.55rem 0.65rem;
+  font: inherit;
+  font-size: 0.95rem;
+  border: 1px solid var(--sidebar);
+  background: var(--paper);
+  color: var(--ink-strong);
+}
+
+.resume-gate-input:focus {
+  outline: 2px solid var(--accent-deep);
+  outline-offset: 1px;
+  border-color: var(--accent-deep);
+}
+
+.resume-gate-error {
+  margin: 0.5rem 0 0;
+  font-size: 0.8rem;
+  color: #9b2c2c;
+}
+
+.resume-gate-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.resume-gate-cancel,
+.resume-gate-submit {
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.5rem 0.85rem;
+  border: 0;
+  cursor: pointer;
+}
+
+.resume-gate-cancel {
+  background: transparent;
+  color: var(--muted);
+}
+
+.resume-gate-cancel:hover {
+  color: var(--ink-strong);
+}
+
+.resume-gate-submit {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.resume-gate-submit:hover {
+  background: var(--ink-strong);
 }
 
 .site-footer {

@@ -168,6 +168,30 @@
                   served as Scrum Master optimizing agile delivery.
                 </li>
               </ul>
+              <div class="work-showcase-grid" role="group" aria-label="Workday product previews">
+                <figure class="work-showcase work-showcase--static">
+                  <img
+                    class="work-showcase-thumb"
+                    src="https://commitconsulting.com/wp-content/uploads/2022/10/01-workday-my-tasks-inbox.jpg"
+                    alt="Workday My Tasks inbox interface"
+                    width="800"
+                    height="450"
+                    loading="lazy"
+                  />
+                  <figcaption class="work-showcase-caption">Inbox — My Tasks</figcaption>
+                </figure>
+                <figure class="work-showcase work-showcase--static">
+                  <img
+                    class="work-showcase-thumb"
+                    src="https://commitconsulting.com/wp-content/uploads/2026/03/wd-pcc-01-800px.jpg"
+                    alt="Workday product catalog commerce experience"
+                    width="800"
+                    height="450"
+                    loading="lazy"
+                  />
+                  <figcaption class="work-showcase-caption">Spend Management — catalog</figcaption>
+                </figure>
+              </div>
             </article>
 
             <article class="job">
@@ -236,39 +260,94 @@
                   the Adobe Creative Suite daily.
                 </li>
               </ul>
-              <figure class="work-showcase">
-                <a class="work-showcase-link" href="/work/contra-volkswagen.html">
-                  <img
-                    class="work-showcase-thumb"
-                    src="https://img.youtube.com/vi/n-ebjzlUy54/hqdefault.jpg"
-                    alt="Thumbnail for Volkswagen motion graphics prototype"
-                    width="480"
-                    height="360"
-                    loading="lazy"
-                  />
-                  <span class="work-showcase-play" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="48" height="48" fill="currentColor">
-                      <path d="M8 5v14l11-7z"/>
-                    </svg>
-                  </span>
-                </a>
-                <figcaption class="work-showcase-caption">
-                  Sample prototype work — click to watch
-                </figcaption>
-              </figure>
+              <div class="work-showcase-grid" role="group" aria-label="Contra sample work">
+                <figure class="work-showcase">
+                  <a class="work-showcase-link" href="/work/contra-volkswagen.html">
+                    <img
+                      class="work-showcase-thumb"
+                      src="https://img.youtube.com/vi/n-ebjzlUy54/hqdefault.jpg"
+                      alt="Thumbnail for Volkswagen motion graphics prototype"
+                      width="480"
+                      height="360"
+                      loading="lazy"
+                    />
+                    <span class="work-showcase-play" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="48" height="48" fill="currentColor">
+                        <path d="M8 5v14l11-7z"/>
+                      </svg>
+                    </span>
+                  </a>
+                  <figcaption class="work-showcase-caption">
+                    Volkswagen — click to watch
+                  </figcaption>
+                </figure>
+                <figure class="work-showcase">
+                  <a class="work-showcase-link" href="/work/contra-jeep.html">
+                    <img
+                      class="work-showcase-thumb work-showcase-thumb--portrait"
+                      src="https://cdn-fastly.thetruthaboutcars.com/media/2022/06/29/8579903/no-jeep-is-not-shifting-production-from-toledo-to-china.jpg?size=720x845&amp;nocrop=1"
+                      alt="Jeep China advertising campaign — in-studio production still"
+                      width="720"
+                      height="845"
+                      loading="lazy"
+                    />
+                    <span class="work-showcase-view" aria-hidden="true">View</span>
+                  </a>
+                  <figcaption class="work-showcase-caption">
+                    Jeep China — click for project details
+                  </figcaption>
+                </figure>
+              </div>
             </article>
           </section>
 
-          <section id="resume" aria-labelledby="resume-heading">
+          <section id="resume" class="resume-protected" aria-labelledby="resume-heading">
             <div class="section-band">
               <h2 id="resume-heading">Resume</h2>
             </div>
-            <p class="summary">
-              Download a PDF copy of my résumé for recruiting and referrals.
-            </p>
-            <a class="resume-cta" href="/Sophia-Young-Resume-2026.pdf" download>
-              Download PDF
-            </a>
+            <div class="resume-protected-content">
+              <p class="summary">
+                Download a PDF copy of my résumé for recruiting and referrals.
+              </p>
+              <a class="resume-cta" href="/Sophia-Young-Resume-2026.pdf" download id="resume-download">
+                Download PDF
+              </a>
+            </div>
+
+            <div class="resume-gate" id="resume-gate" hidden>
+              <div
+                class="resume-gate-dialog"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="resume-gate-title"
+                aria-describedby="resume-gate-desc"
+              >
+                <h3 class="resume-gate-title" id="resume-gate-title">Quick password check</h3>
+                <p class="resume-gate-desc" id="resume-gate-desc">
+                  Enter the password to download the résumé and cut down on automated requests.
+                </p>
+                <form class="resume-gate-form" id="resume-gate-form">
+                  <label class="resume-gate-label" for="resume-gate-password">Password</label>
+                  <input
+                    class="resume-gate-input"
+                    type="password"
+                    id="resume-gate-password"
+                    name="password"
+                    autocomplete="current-password"
+                    required
+                  />
+                  <p class="resume-gate-error" id="resume-gate-error" hidden>
+                    That password didn’t match. Please try again.
+                  </p>
+                  <div class="resume-gate-actions">
+                    <button type="button" class="resume-gate-cancel" id="resume-gate-cancel">
+                      Cancel
+                    </button>
+                    <button type="submit" class="resume-gate-submit">Continue</button>
+                  </div>
+                </form>
+              </div>
+            </div>
           </section>
         </main>
 
@@ -280,6 +359,78 @@
 
     <script>
       document.getElementById("year").textContent = new Date().getFullYear();
+
+      (function () {
+        var RESUME_PASS = "1234";
+        var STORAGE_KEY = "resumeAccess";
+        var section = document.getElementById("resume");
+        var gate = document.getElementById("resume-gate");
+        var form = document.getElementById("resume-gate-form");
+        var input = document.getElementById("resume-gate-password");
+        var errorEl = document.getElementById("resume-gate-error");
+        var cancelBtn = document.getElementById("resume-gate-cancel");
+        var downloadBtn = document.getElementById("resume-download");
+        var pdfUrl = downloadBtn.getAttribute("href");
+
+        function isUnlocked() {
+          return sessionStorage.getItem(STORAGE_KEY) === "1";
+        }
+
+        function setUnlocked() {
+          sessionStorage.setItem(STORAGE_KEY, "1");
+        }
+
+        function openGate() {
+          section.classList.add("resume-gate-open");
+          gate.hidden = false;
+          errorEl.hidden = true;
+          input.value = "";
+          input.focus();
+        }
+
+        function closeGate() {
+          section.classList.remove("resume-gate-open");
+          gate.hidden = true;
+          errorEl.hidden = true;
+        }
+
+        function triggerDownload() {
+          var link = document.createElement("a");
+          link.href = pdfUrl;
+          link.download = "";
+          link.rel = "noopener";
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+        }
+
+        downloadBtn.addEventListener("click", function (event) {
+          if (isUnlocked()) {
+            return;
+          }
+          event.preventDefault();
+          openGate();
+        });
+
+        form.addEventListener("submit", function (event) {
+          event.preventDefault();
+          if (input.value === RESUME_PASS) {
+            setUnlocked();
+            closeGate();
+            triggerDownload();
+            return;
+          }
+          errorEl.hidden = false;
+        });
+
+        cancelBtn.addEventListener("click", closeGate);
+
+        document.addEventListener("keydown", function (event) {
+          if (event.key === "Escape" && section.classList.contains("resume-gate-open")) {
+            closeGate();
+          }
+        });
+      })();
     </script>
   </body>
 </html>

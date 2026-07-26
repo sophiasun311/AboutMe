@@ -1,16 +1,19 @@
-# Sophia Sun Young — Personal Site
+# AboutMe — Personal Site
+
+GitHub: [sophiasun311/AboutMe](https://github.com/sophiasun311/AboutMe)  
+Live: [aboutme-sophiasun311-6991s-projects.vercel.app](https://aboutme-sophiasun311-6991s-projects.vercel.app)
 
 Static portfolio site styled to match the [2026 résumé](./Sophia-Young-Resume-2026.pdf): Playfair Display headings, Lato body copy, sage accent (`#bdd5d7`), and a two-column layout.
 
 ## Deploy on Vercel
 
-1. Push this repository to GitHub (or connect your existing remote).
-2. In [Vercel](https://vercel.com/new), import the repo.
-3. Leave **Framework Preset** as **Other** (no build step).
-4. **Root Directory**: `.` (repository root).
-5. Deploy.
+This repo is linked to the Vercel project **aboutme** (matches GitHub **AboutMe**). Pushes to `main` deploy automatically once the [Vercel GitHub App](https://github.com/apps/vercel) has access to this repository (GitHub → Settings → Integrations → Vercel → configure → select **AboutMe**).
 
-The site is served from `index.html` at the repo root; assets include `photo.png`, the résumé PDF, and `css/styles.css`.
+Manual deploy from the repo root:
+
+```bash
+npx vercel deploy --prod
+```
 
 ## Local preview
 
