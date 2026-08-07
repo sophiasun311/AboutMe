@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
+    <meta
+      name="description"
+      content="Workday product work — Dynamic Cards, Spend Management, Hubs, and Inbox. Sophia Sun Young, Software Development Engineer."
+    />
+    <title>Workday · Product projects · Sophia Sun Young</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/styles.css" />
+    <script>
+      (function () {
+        if (sessionStorage.getItem("workdayAccess") !== "1") {
+          document.documentElement.classList.add("page-locked");
+        }
+      })();
+    </script>
+  </head>
+  <body class="video-page">
+    <div
+      class="page-gate"
+      id="workday-gate"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="workday-gate-title"
+      aria-describedby="workday-gate-desc"
+    >
+      <div class="page-gate-dialog">
+        <p class="page-gate-eyebrow">Workday projects</p>
+        <h1 class="page-gate-title" id="workday-gate-title">Password required</h1>
+        <p class="page-gate-desc" id="workday-gate-desc">
+          Enter the password to view Workday project screenshots.
+        </p>
+        <form class="page-gate-form" id="workday-gate-form">
+          <label class="page-gate-label" for="workday-gate-password">Password</label>
+          <input
+            class="page-gate-input"
+            type="password"
+            id="workday-gate-password"
+            name="password"
+            autocomplete="current-password"
+            required
+          />
+          <p class="page-gate-error" id="workday-gate-error" hidden>
+            That password didn’t match. Please try again.
+          </p>
+          <div class="page-gate-actions">
+            <button type="submit" class="page-gate-submit">Continue</button>
+          </div>
+        </form>
+        <p class="page-gate-back">
+          <a href="/#experience">← Back to experience</a>
+        </p>
+      </div>
+    </div>
+
+    <div class="page-content">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="video-page-header">
+      <a class="video-page-back" href="/#experience">← Back to experience</a>
+      <p class="video-page-eyebrow">Workday</p>
+      <h1 class="video-page-title">Product projects</h1>
+      <p class="video-page-meta">
+        Software Development Engineer · Feb 2020 – Present
+      </p>
+      <nav class="work-project-nav" aria-label="Projects on this page">
+        <a href="#dynamic-cards">Dynamic Cards</a>
+        <a href="#spend-management">Spend Management</a>
+        <a href="#hubs">Hubs</a>
+        <a href="#inbox">Inbox</a>
+      </nav>
+    </header>
+
+    <main class="video-page-main" id="main">
+      <div class="work-feature-details work-feature-details--lead">
+        <p>
+          Selected front-end work across high-traffic Workday products — React, TypeScript, Redux,
+          accessibility, and core UI platform patterns.
+        </p>
+      </div>
+
+      <section class="work-project" id="dynamic-cards" aria-labelledby="dynamic-cards-heading">
+        <h2 class="work-gallery-heading" id="dynamic-cards-heading">Dynamic Cards</h2>
+        <p class="work-project-subtitle">AI-driven card generator &amp; hub pinning</p>
+        <figure class="work-feature-figure work-feature-figure--wide">
+          <img
+            class="work-feature-image"
+            src="/images/workday-dynamic-cards.png"
+            alt="Workday Dynamic Card Generator with card preview and data visualization"
+            width="1200"
+            height="750"
+            loading="lazy"
+          />
+        </figure>
+      </section>
+
+      <section class="work-project" id="spend-management" aria-labelledby="spend-heading">
+        <h2 class="work-gallery-heading" id="spend-heading">Spend Management</h2>
+        <p class="work-project-subtitle">Search catalog &amp; commerce flows</p>
+        <figure class="work-feature-figure work-feature-figure--wide">
+          <img
+            class="work-feature-image"
+            src="/images/workday-spend-catalog.png"
+            alt="Workday Spend Management search catalog showing product search results"
+            width="800"
+            height="450"
+            loading="lazy"
+          />
+        </figure>
+      </section>
+
+      <section class="work-project" id="hubs" aria-labelledby="hubs-heading">
+        <h2 class="work-gallery-heading" id="hubs-heading">Hubs</h2>
+        <p class="work-project-subtitle">Time &amp; Absence — team dashboard</p>
+        <figure class="work-feature-figure work-feature-figure--wide">
+          <img
+            class="work-feature-image"
+            src="/images/workday-time-absence-hub.png"
+            alt="Workday Time and Absence hub with team analytics, tasks, and scheduling"
+            width="800"
+            height="450"
+            loading="lazy"
+          />
+        </figure>
+      </section>
+
+      <section class="work-project" id="inbox" aria-labelledby="inbox-heading">
+        <h2 class="work-gallery-heading" id="inbox-heading">Inbox</h2>
+        <p class="work-project-subtitle">My Tasks — review &amp; approve</p>
+        <figure class="work-feature-figure work-feature-figure--wide">
+          <img
+            class="work-feature-image"
+            src="/images/workday-inbox.png"
+            alt="Workday Inbox My Tasks view reviewing an absence request"
+            width="800"
+            height="450"
+            loading="lazy"
+          />
+        </figure>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>© <span id="year"></span> Sophia Sun Young</p>
+    </footer>
+    </div>
+
+    <script src="/js/workday-gate.js"></script>
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>

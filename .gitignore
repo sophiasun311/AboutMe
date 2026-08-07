@@ -4,3 +4,4 @@ resume-preview.png
 node_modules/
 .vercel
 .env*
+presentation-assets/
